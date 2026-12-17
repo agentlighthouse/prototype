@@ -112,6 +112,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </noscript>
 </head>
 <body>
+  <script>
+    (function () {
+      var orig = Element.prototype.replaceWith;
+      Element.prototype.replaceWith = function () {
+        var tag = this === document.documentElement ? document.querySelector('[data-id="five-server"]') : null;
+        var result = orig.apply(this, arguments);
+        if (tag && !tag.isConnected) (document.head || document.documentElement).appendChild(tag);
+        return result;
+      };
+    })();
+  </script>
   <div id="__bundler_placeholder">Loading AgentLighthouse – onboarding steps 1–4...</div>
   <div id="__bundler_loading">Unpacking...</div>
 
